@@ -183,6 +183,60 @@
       .lightbox-stage{grid-template-columns:36px minmax(0,1fr) 36px;gap:5px}.lightbox-stage button{width:34px;height:34px}.lightbox-stage img{max-height:calc(100svh - 180px)}.lightbox-caption{font-size:16px}
     }
     @media(max-width:420px){.hero-meta{gap:22px}.hero-meta strong{font-size:15px}.art-gallery{gap:22px 10px}.art-card figcaption{font-size:9px}.radio-images{gap:10px}.radio-images figure:first-child img{height:300px}.radio-images figure:last-child img{height:190px}.paris-sequence{gap:10px}.paris-photo img{height:225px}.paris-photo:nth-child(2) img{height:285px}.paris-photo:nth-child(3) img{height:260px}}
+
+    /* Portrait-style carousels with the navigation always visible over the image. */
+    .carousel-shell{position:relative;width:100%;min-width:0}
+    .art-gallery,.radio-images,.paris-sequence{
+      display:flex!important;flex-wrap:nowrap!important;gap:0!important;width:100%;
+      overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+      scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    }
+    .art-gallery::-webkit-scrollbar,.radio-images::-webkit-scrollbar,.paris-sequence::-webkit-scrollbar{display:none}
+    .art-gallery>.art-card,.radio-images>figure,.paris-sequence>.paris-photo{
+      flex:0 0 100%!important;width:100%!important;min-width:100%;margin:0!important;
+      scroll-snap-align:center;scroll-snap-stop:always;
+    }
+    .art-gallery>.art-card .photo-button,.radio-images>figure .photo-button,.paris-sequence>.paris-photo .photo-button{
+      display:flex;width:100%;height:clamp(360px,48vw,620px);align-items:center;justify-content:center;
+      overflow:hidden;background:#111;
+    }
+    .art-gallery>.art-card img,.radio-images>figure img,.paris-sequence>.paris-photo img{
+      display:block;width:100%;height:100%!important;max-height:100%;object-fit:contain!important;
+      object-position:center;background:#111;
+    }
+    .art-gallery>.art-card figcaption,.radio-images figcaption,.paris-sequence figcaption{font-size:11px;padding:12px 2px 0}
+    .mobile-carousel-controls{
+      position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;
+      padding:0 12px;pointer-events:none;margin:0;z-index:3;
+    }
+    .mobile-carousel-controls .carousel-count{
+      position:absolute;bottom:54px;left:50%;transform:translateX(-50%);
+      color:#fff;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.2);
+      border-radius:30px;padding:7px 12px;font-size:10px;letter-spacing:.16em;
+      font-variant-numeric:tabular-nums;backdrop-filter:blur(8px);
+    }
+    .mobile-carousel-controls .carousel-buttons{display:contents}
+    .mobile-carousel-controls button{
+      pointer-events:auto;width:44px;height:44px;border:1px solid rgba(255,255,255,.55);
+      border-radius:50%;background:rgba(12,12,12,.72);color:#fff;font-size:23px;
+      line-height:1;display:grid;place-items:center;cursor:pointer;
+      -webkit-tap-highlight-color:transparent;backdrop-filter:blur(8px);
+      transition:background .2s,border-color .2s;
+    }
+    .mobile-carousel-controls button:hover:not(:disabled){background:rgba(55,55,55,.9);border-color:#fff}
+    .mobile-carousel-controls button:disabled{opacity:.35;cursor:default}
+    .mobile-carousel-controls button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    @media(max-width:820px){
+      .art-gallery>.art-card .photo-button,.radio-images>figure .photo-button,.paris-sequence>.paris-photo .photo-button{height:clamp(300px,76vw,480px)}
+      .mobile-carousel-controls{padding:0 8px}
+      .mobile-carousel-controls .carousel-count{bottom:42px}
+    }
+    @media(max-width:420px){
+      .art-gallery>.art-card .photo-button,.radio-images>figure .photo-button,.paris-sequence>.paris-photo .photo-button{height:clamp(270px,82vw,390px)}
+      .mobile-carousel-controls button{width:40px;height:40px}
+    }
+    @media(prefers-reduced-motion:reduce){.art-gallery,.radio-images,.paris-sequence{scroll-behavior:auto!important}}
+
   </style>
 </head>
 <body>
@@ -248,126 +302,126 @@
       <div class="art-gallery">
         <figure class="art-card art-1" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Lion de Belfort">
-        <img decoding="async" src="https://i.ibb.co/kY966Xw/IMG-3289.jpg" alt="Lion de Belfort" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/kY966Xw/IMG-3289.jpg" alt="Lion de Belfort" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">01</span><span>Lion de Belfort</span></figcaption>
     </figure>
 <figure class="art-card art-2" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : L’Égypte éclairant l’Orient">
-        <img decoding="async" src="https://i.ibb.co/k2VVwFh1/IMG-3290.jpg" alt="L’Égypte éclairant l’Orient" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/k2VVwFh1/IMG-3290.jpg" alt="L’Égypte éclairant l’Orient" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">02</span><span>L’Égypte éclairant l’Orient</span></figcaption>
     </figure>
 <figure class="art-card art-3" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Maquette du moulin Hubert">
-        <img decoding="async" src="https://i.ibb.co/8LpwLV3r/IMG-3301.jpg" alt="Maquette du moulin Hubert" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/8LpwLV3r/IMG-3301.jpg" alt="Maquette du moulin Hubert" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">03</span><span>Maquette du moulin Hubert</span></figcaption>
     </figure>
 <figure class="art-card art-4" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Moteur rotatif Gnome Monosoupape">
-        <img decoding="async" src="https://i.ibb.co/TBvHFpY2/IMG-3311.jpg" alt="Moteur rotatif Gnome Monosoupape" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/TBvHFpY2/IMG-3311.jpg" alt="Moteur rotatif Gnome Monosoupape" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">04</span><span>Moteur rotatif Gnome Monosoupape</span></figcaption>
     </figure>
 <figure class="art-card art-5" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Four solaire d’Augustin Mouchot et Abel Pifre">
-        <img decoding="async" src="https://i.ibb.co/FqdsRQPm/IMG-3312.jpg" alt="Four solaire d’Augustin Mouchot et Abel Pifre" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/FqdsRQPm/IMG-3312.jpg" alt="Four solaire d’Augustin Mouchot et Abel Pifre" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">05</span><span>Four solaire d’Augustin Mouchot et Abel Pifre</span></figcaption>
     </figure>
 <figure class="art-card art-6" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Maquette de centrale nucléaire">
-        <img decoding="async" src="https://i.ibb.co/PszdZLdG/IMG-3320.jpg" alt="Maquette de centrale nucléaire" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/PszdZLdG/IMG-3320.jpg" alt="Maquette de centrale nucléaire" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">06</span><span>Maquette de centrale nucléaire</span></figcaption>
     </figure>
 <figure class="art-card art-7" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Maquette de centrale thermique">
-        <img decoding="async" src="https://i.ibb.co/k26B8Vqm/IMG-3326.jpg" alt="Maquette de centrale thermique" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/k26B8Vqm/IMG-3326.jpg" alt="Maquette de centrale thermique" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">07</span><span>Maquette de centrale thermique</span></figcaption>
     </figure>
 <figure class="art-card art-8" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Pompe solaire SOFRETES">
-        <img decoding="async" src="https://i.ibb.co/wvwrp10/IMG-3327.jpg" alt="Pompe solaire SOFRETES" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/wvwrp10/IMG-3327.jpg" alt="Pompe solaire SOFRETES" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">08</span><span>Pompe solaire SOFRETES</span></figcaption>
     </figure>
 <figure class="art-card art-9" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Baromètres à mercure">
-        <img decoding="async" src="https://i.ibb.co/CsJZNGLB/IMG-3329.jpg" alt="Baromètres à mercure" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/CsJZNGLB/IMG-3329.jpg" alt="Baromètres à mercure" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">09</span><span>Baromètres à mercure</span></figcaption>
     </figure>
 <figure class="art-card art-10" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Sphère armillaire">
-        <img decoding="async" src="https://i.ibb.co/cSvfKJpB/IMG-3330.jpg" alt="Sphère armillaire" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/cSvfKJpB/IMG-3330.jpg" alt="Sphère armillaire" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">10</span><span>Sphère armillaire</span></figcaption>
     </figure>
 <figure class="art-card art-11" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Globe céleste">
-        <img decoding="async" src="https://i.ibb.co/6J15zR5h/IMG-3331.jpg" alt="Globe céleste" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/6J15zR5h/IMG-3331.jpg" alt="Globe céleste" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">11</span><span>Globe céleste</span></figcaption>
     </figure>
 <figure class="art-card art-12" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Balance de précision de Lavoisier">
-        <img decoding="async" src="https://i.ibb.co/vCwJCfxc/IMG-3336.jpg" alt="Balance de précision de Lavoisier" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/vCwJCfxc/IMG-3336.jpg" alt="Balance de précision de Lavoisier" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">12</span><span>Balance de précision de Lavoisier</span></figcaption>
     </figure>
 <figure class="art-card art-13" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Horloge marine à poids">
-        <img decoding="async" src="https://i.ibb.co/YTpvDsnC/IMG-3338.jpg" alt="Horloge marine à poids" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/YTpvDsnC/IMG-3338.jpg" alt="Horloge marine à poids" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">13</span><span>Horloge marine à poids</span></figcaption>
     </figure>
 <figure class="art-card art-14" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Robot LAMA">
-        <img decoding="async" src="https://i.ibb.co/yFTSsZCH/IMG-3341.jpg" alt="Robot LAMA" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/yFTSsZCH/IMG-3341.jpg" alt="Robot LAMA" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">14</span><span>Robot LAMA</span></figcaption>
     </figure>
 <figure class="art-card art-15" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Le Lion et le Serpent">
-        <img decoding="async" src="https://i.ibb.co/jn2QdTp/IMG-3349.jpg" alt="Le Lion et le Serpent" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/jn2QdTp/IMG-3349.jpg" alt="Le Lion et le Serpent" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">15</span><span>Le Lion et le Serpent</span></figcaption>
     </figure>
 <figure class="art-card art-16" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Maquette de paquebot à quatre cheminées">
-        <img decoding="async" src="https://i.ibb.co/jZZfCP0W/IMG-3357.jpg" alt="Maquette de paquebot à quatre cheminées" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/jZZfCP0W/IMG-3357.jpg" alt="Maquette de paquebot à quatre cheminées" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">16</span><span>Maquette de paquebot à quatre cheminées</span></figcaption>
     </figure>
 <figure class="art-card art-17" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Locomotive compound type 020 d’Anatole Mallet">
-        <img decoding="async" src="https://i.ibb.co/wNKThrj1/IMG-3360.jpg" alt="Locomotive compound type 020 d’Anatole Mallet" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/wNKThrj1/IMG-3360.jpg" alt="Locomotive compound type 020 d’Anatole Mallet" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">17</span><span>Locomotive compound type 020 d’Anatole Mallet</span></figcaption>
     </figure>
 <figure class="art-card art-18" data-reveal>
       <button class="photo-button" type="button" aria-label="Agrandir la photographie : Statue de la Liberté (modèle d’atelier)">
-        <img decoding="async" src="https://i.ibb.co/hx0LS4Dw/IMG-3373.jpg" alt="Statue de la Liberté (modèle d’atelier)" loading="lazy" decoding="async">
+        <img src="https://i.ibb.co/hx0LS4Dw/IMG-3373.jpg" alt="Statue de la Liberté (modèle d’atelier)" loading="lazy" decoding="async">
         <span class="zoom-mark" aria-hidden="true">↗</span>
       </button>
       <figcaption><span class="art-index">18</span><span>Statue de la Liberté (modèle d’atelier)</span></figcaption>
@@ -471,6 +525,49 @@
       }
 
       document.querySelectorAll('[data-reveal]').forEach(item => item.classList.add('revealed'));
+
+      // Responsive carousels for image collections. Arrow navigation and horizontal swiping remain available.
+      const createMobileCarousel = (selector, label) => {
+        const track = document.querySelector(selector);
+        if (!track || !track.children.length) return;
+        const slides = [...track.children];
+        const shell = document.createElement('div');
+        shell.className = 'carousel-shell';
+        track.parentNode.insertBefore(shell, track);
+        shell.appendChild(track);
+        const controls = document.createElement('div');
+        controls.className = 'mobile-carousel-controls';
+        controls.setAttribute('role', 'group');
+        controls.setAttribute('aria-label', `Navigation des photos : ${label}`);
+        controls.innerHTML = `<span class="carousel-count" aria-live="polite">01 / ${String(slides.length).padStart(2, '0')}</span><div class="carousel-buttons"><button type="button" class="carousel-prev" aria-label="Photo précédente" disabled>‹</button><button type="button" class="carousel-next" aria-label="Photo suivante">›</button></div>`;
+        shell.appendChild(controls);
+        const count = controls.querySelector('.carousel-count');
+        const previous = controls.querySelector('.carousel-prev');
+        const next = controls.querySelector('.carousel-next');
+        let activeIndex = 0;
+        const update = () => {
+          const width = track.clientWidth || 1;
+          activeIndex = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / width)));
+          count.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+          previous.disabled = activeIndex === 0;
+          next.disabled = activeIndex === slides.length - 1;
+        };
+        const goTo = index => {
+          const bounded = Math.max(0, Math.min(slides.length - 1, index));
+          track.scrollTo({left: slides[bounded].offsetLeft - track.offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+          activeIndex = bounded;
+          update();
+        };
+        previous.addEventListener('click', () => goTo(activeIndex - 1));
+        next.addEventListener('click', () => goTo(activeIndex + 1));
+        track.addEventListener('scroll', update, {passive:true});
+        window.addEventListener('resize', update, {passive:true});
+        update();
+      };
+      createMobileCarousel('.art-gallery', 'Musée des Arts et Métiers');
+      createMobileCarousel('.radio-images', 'Maison de la Radio');
+      createMobileCarousel('.paris-sequence', 'Paris et la tour Eiffel');
+
 
       const topButton = document.querySelector('.to-top');
       const updateTop = () => topButton.classList.toggle('visible', window.scrollY > 600);
